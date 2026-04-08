@@ -1,0 +1,681 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/19/2025 4:00:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RC-08278"
+  DTS:CreatorName="RARECREW\arunabatakurki"
+  DTS:DTSID="{D160A737-7C0A-45EB-B3C2-5A256C057484}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="LoadDM_AllTables"
+  DTS:PackageType="5"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{F5D97D78-221D-4004-A195-12F2FDE13D85}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[RC-08278.BI_IPL_Intern_Proj_DM]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+      DTS:ObjectName="RC-08278.BI_IPL_Intern_Proj_DM">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=RC-08278;Initial Catalog=BI_IPL_Intern_Proj_DM;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-LoadDMDimMatch-{AA3FA820-128E-427B-91B5-3F6C651BED1A}RC-08278.BI_IPL_Intern_Proj_DM;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[RC-08278.BI_IPL_Intern_Proj_DMStaging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E3D3AD06-44FE-4E52-BC64-814A5CC2E9F9}"
+      DTS:ObjectName="RC-08278.BI_IPL_Intern_Proj_DMStaging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=RC-08278;Initial Catalog=BI_IPL_Intern_Proj_DMStaging;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-LoadDMDimMatch-{E3D3AD06-44FE-4E52-BC64-814A5CC2E9F9}RC-08278.BI_IPL_Intern_Proj_DMStaging;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Populate Dim Player"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{6FBB17B5-5528-4546-85A9-B9FFCC69FBE9}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Dim Player">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate Dim Player\usp_PopulateDimPlayer"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{26004172-59E9-4C6F-8557-F202A53A693C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_PopulateDimPlayer"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateDimPlayer" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate Dim Stadium"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{BC0966DB-ADAE-4FE6-9213-29FC9BBAEF81}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Dim Stadium">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate Dim Stadium\usp_PopulateDimStadium"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{E81D83F7-B267-4B6F-9B44-897E6712F2A6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_PopulateDimStadium"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateDimStadium" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate Dim Team"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8834DE2F-D5C5-4C50-A933-5586F20FBFCB}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Dim Team">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate Dim Team\usp_PopulateDimTeam"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{77101188-26F6-43DF-B22E-30F950723B50}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_PopulateDimTeam"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateDimTeam" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate DimSeason"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{1E402A98-CD2F-4C1B-BFA4-DC7CA4C59569}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate DimSeason">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate DimSeason\usp_PopulateDimSeason"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6A9C1372-2C1B-4F06-AD0B-0E57D8638353}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_PopulateDimSeason"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateDimSeason" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate Fact Season"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{69450460-6873-40C2-8607-274CF2487D69}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Fact Season">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate Fact Season\usp_Populate_FactSeason"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{D89F5EA2-8A73-427F-BE88-2B87CB706CC7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_Populate_FactSeason"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateFactSeasonAnalysis;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate FactPlayerCareerPerformance"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{39AB3348-1436-4995-A771-9360EF69331E}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate FactPlayerCareerPerformance">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate FactPlayerCareerPerformance\usp_PopulateFactPlayerCareerPerformance"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{FBE14286-AE72-4B74-915E-744A68E219A9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_PopulateFactPlayerCareerPerformance"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateFactPlayerCareerPerformance" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate FactTeamSeasonSummary;"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8FB555E3-A3E7-46D3-BF2B-2386847B08A1}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate FactTeamSeasonSummary;">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Populate FactTeamSeasonSummary;\usp_Populate_FactTeamSeasonSummary"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{AC210765-9DA4-4C52-BE4E-D0C96187B103}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_Populate_FactTeamSeasonSummary"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA3FA820-128E-427B-91B5-3F6C651BED1A}"
+              SQLTask:SqlStatementSource="exec usp_PopulateFactTeamSeasonSummary;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{2BDF6A29-134A-4005-ACAD-6908B515664F}"
+      DTS:From="Package\Populate DimSeason"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Populate Fact Season" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E6B7BE75-FF65-481B-BC5D-A9A1FA90176D}"
+      DTS:From="Package\Populate Dim Team"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Populate Fact Season" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{7D314083-D94E-4FEE-9EAF-577B98F4F83F}"
+      DTS:From="Package\Populate DimSeason"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Populate FactTeamSeasonSummary;" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{348A3DA3-148D-4158-A2BE-B81700AD7808}"
+      DTS:From="Package\Populate Dim Team"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Populate FactTeamSeasonSummary;" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{3047C553-A43E-4562-8F4C-E9BCEDBA12C6}"
+      DTS:From="Package\Populate Dim Stadium"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Populate FactTeamSeasonSummary;" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{B10F5412-949B-49A8-BAA1-626DF9516C3E}"
+      DTS:From="Package\Populate Dim Player"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Populate FactPlayerCareerPerformance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{64C08F0B-B600-4B4C-BA26-24C3F322E64E}"
+      DTS:From="Package\Populate DimSeason"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Populate FactPlayerCareerPerformance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{7AB9BAC4-F9E0-43D6-AD07-E16BAF4371D5}"
+      DTS:From="Package\Populate Dim Team"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Populate FactPlayerCareerPerformance" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="190.666666666667,42.6666666666667"
+          Id="Package\Populate Dim Player\usp_PopulateDimPlayer"
+          TopLeft="9.79163925784405,3.26664546648726" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="205.333333333334,101.333333333334"
+          Size="205.333333333334,144"
+          Id="Package\Populate Dim Player"
+          TopLeft="1028.12495403923,433.09720215334" />
+        <NodeLayout
+          Size="200,42.6666666666667"
+          Id="Package\Populate Dim Stadium\usp_PopulateDimStadium"
+          TopLeft="12.7916663407041,22.7666445366549" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="218,120"
+          Size="218,162.666666666667"
+          Id="Package\Populate Dim Stadium"
+          TopLeft="220.729164361636,427.951369065379" />
+        <NodeLayout
+          Size="188,42.6666666666667"
+          Id="Package\Populate Dim Team\usp_PopulateDimTeam"
+          TopLeft="11.1978927712581,6.34581011076841" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="205.333333333334,104"
+          Size="205.333333333334,147.333333333334"
+          Id="Package\Populate Dim Team"
+          TopLeft="778.385381870128,433.097202153339" />
+        <NodeLayout
+          Size="200,49.3333333333334"
+          Id="Package\Populate DimSeason\usp_PopulateDimSeason"
+          TopLeft="7.666644985478,37.8499898028378" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="213.333333333334,125.333333333334"
+          Size="213.333333333334,168"
+          Id="Package\Populate DimSeason"
+          TopLeft="501.874977564439,429.305535667473" />
+        <NodeLayout
+          Size="201.333333333334,42.6666666666667"
+          Id="Package\Populate Fact Season\usp_Populate_FactSeason"
+          TopLeft="29.9999903142455,19.9166429559397" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="265.333333333334,117.333333333334"
+          Size="265.333333333334,160.666666666667"
+          Id="Package\Populate Fact Season"
+          TopLeft="592.708306837207,651.38885841105" />
+        <NodeLayout
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Populate FactPlayerCareerPerformance\usp_PopulateFactPlayerCareerPerformance"
+          TopLeft="5.5,3.91664171616333" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="292,101.333333333334"
+          Size="292,144"
+          Id="Package\Populate FactPlayerCareerPerformance"
+          TopLeft="958.333290492497,0.305556123786545" />
+        <NodeLayout
+          Size="273.333333333334,42.6666666666667"
+          Id="Package\Populate FactTeamSeasonSummary;\usp_Populate_FactTeamSeasonSummary"
+          TopLeft="1.37499362044053,5.16664321422655" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="280,102.666666666667"
+          Size="280,145.333333333334"
+          Id="Package\Populate FactTeamSeasonSummary;"
+          TopLeft="334.374985052273,64.2222197426692" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="608.541644231106,597.305535667473">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="73.9444403838788,54.0833227435763"
+              Start="0,0"
+              End="73.9444403838788,46.5833227435763">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.2554881897253" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.2554881897253"
+                    Point2="0,32.2554881897253"
+                    Point3="4,32.2554881897253" />
+                  <mssgle:LineSegment
+                    End="69.9444403838788,32.2554881897253" />
+                  <mssgle:CubicBezierSegment
+                    Point1="69.9444403838788,32.2554881897253"
+                    Point2="73.9444403838788,32.2554881897253"
+                    Point3="73.9444403838788,36.2554881897253" />
+                  <mssgle:LineSegment
+                    End="73.9444403838788,46.5833227435763" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="881.052048536795,580.430535486672">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-112.788186144032,70.9583229243779"
+              Start="0,0"
+              End="-112.788186144032,63.4583229243779">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.3197989868667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.3197989868667"
+                    Point2="0,42.3197989868667"
+                    Point3="-4,42.3197989868667" />
+                  <mssgle:LineSegment
+                    End="-108.788186144032,42.3197989868667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-108.788186144032,42.3197989868667"
+                    Point2="-112.788186144032,42.3197989868667"
+                    Point3="-112.788186144032,46.3197989868667" />
+                  <mssgle:LineSegment
+                    End="-112.788186144032,63.4583229243779" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="574.319422008884,429.305535667473">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-99.9444369566107,-219.749982591471"
+              Start="0,0"
+              End="-99.9444369566107,-212.249982591471">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-84.8815066064758" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-84.8815066064758"
+                    Point2="0,-88.8815066064758"
+                    Point3="-4,-88.8815066064758" />
+                  <mssgle:LineSegment
+                    End="-95.9444369566107,-88.8815066064758" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-95.9444369566107,-88.8815066064758"
+                    Point2="-99.9444369566107,-88.8815066064758"
+                    Point3="-99.9444369566107,-92.8815066064758" />
+                  <mssgle:LineSegment
+                    End="-99.9444369566107,-212.249982591471" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="848.163159647906,433.097202153339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-305.788174595633,-223.541649077336"
+              Start="0,0"
+              End="-305.788174595633,-216.041649077336">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-123.251772679992" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-123.251772679992"
+                    Point2="0,-127.251772679992"
+                    Point3="-4,-127.251772679992" />
+                  <mssgle:LineSegment
+                    End="-301.788174595633,-127.251772679992" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-301.788174595633,-127.251772679992"
+                    Point2="-305.788174595633,-127.251772679992"
+                    Point3="-305.788174595633,-131.251772679992" />
+                  <mssgle:LineSegment
+                    End="-305.788174595633,-216.041649077336" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="329.729164361636,427.951369065379">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="76.6458206906375,-218.395815989377"
+              Start="0,0"
+              End="76.6458206906375,-210.895815989377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-140.223652068456" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-140.223652068456"
+                    Point2="0,-144.223652068456"
+                    Point3="4,-144.223652068456" />
+                  <mssgle:LineSegment
+                    End="72.6458206906375,-144.223652068456" />
+                  <mssgle:CubicBezierSegment
+                    Point1="72.6458206906375,-144.223652068456"
+                    Point2="76.6458206906375,-144.223652068456"
+                    Point3="76.6458206906375,-148.223652068456" />
+                  <mssgle:LineSegment
+                    End="76.6458206906375,-210.895815989377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="1130.7916207059,433.09720215334">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="44.5416697865992,-288.791646029553"
+              Start="0,0"
+              End="44.5416697865992,-281.291646029553">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-186.785431313642" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-186.785431313642"
+                    Point2="0,-190.785431313642"
+                    Point3="4,-190.785431313642" />
+                  <mssgle:LineSegment
+                    End="40.5416697865992,-190.785431313642" />
+                  <mssgle:CubicBezierSegment
+                    Point1="40.5416697865992,-190.785431313642"
+                    Point2="44.5416697865992,-190.785431313642"
+                    Point3="44.5416697865992,-194.785431313642" />
+                  <mssgle:LineSegment
+                    End="44.5416697865992,-281.291646029553" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="642.763866453328,429.305535667473">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="390.569424039169,-284.999979543687"
+              Start="0,0"
+              End="390.569424039169,-277.499979543687">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-158.266843226486" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-158.266843226486"
+                    Point2="0,-162.266843226486"
+                    Point3="4,-162.266843226486" />
+                  <mssgle:LineSegment
+                    End="386.569424039169,-162.266843226486" />
+                  <mssgle:CubicBezierSegment
+                    Point1="386.569424039169,-162.266843226486"
+                    Point2="390.569424039169,-162.266843226486"
+                    Point3="390.569424039169,-166.266843226486" />
+                  <mssgle:LineSegment
+                    End="390.569424039169,-277.499979543687" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="913.940937425684,433.097202153339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="190.392353066814,-288.791646029552"
+              Start="0,0"
+              End="190.392353066814,-281.291646029552">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-112.856413470721" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-112.856413470721"
+                    Point2="0,-116.856413470721"
+                    Point3="4,-116.856413470721" />
+                  <mssgle:LineSegment
+                    End="186.392353066814,-116.856413470721" />
+                  <mssgle:CubicBezierSegment
+                    Point1="186.392353066814,-116.856413470721"
+                    Point2="190.392353066814,-116.856413470721"
+                    Point3="190.392353066814,-120.856413470721" />
+                  <mssgle:LineSegment
+                    End="190.392353066814,-281.291646029552" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

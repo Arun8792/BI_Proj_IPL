@@ -1,0 +1,503 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/RC-08278;BI_IPL_Intern_Proj_DM",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "RC-08278",
+            "database": "BI_IPL_Intern_Proj_DM"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "rc-08278;BI_IPL_Intern_Proj_DM",
+          "Username": "arunabatakurki@rarecrew.com",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Players",
+        "columns": [
+          {
+            "name": "Player ID",
+            "dataType": "int64",
+            "sourceColumn": "Player ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Player Name",
+            "dataType": "string",
+            "sourceColumn": "Player Name"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_DimPlayer = Source{[Schema=\"dbo\",Item=\"vw_DimPlayer\"]}[Data]",
+                "in",
+                "    dbo_vw_DimPlayer"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Seasons",
+        "columns": [
+          {
+            "name": "Season ID",
+            "dataType": "int64",
+            "sourceColumn": "Season ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Season Year",
+            "dataType": "int64",
+            "sourceColumn": "Season Year",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_DimSeason = Source{[Schema=\"dbo\",Item=\"vw_DimSeason\"]}[Data]",
+                "in",
+                "    dbo_vw_DimSeason"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stadiums",
+        "columns": [
+          {
+            "name": "Stadium ID",
+            "dataType": "int64",
+            "sourceColumn": "Stadium ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stadium Name",
+            "dataType": "string",
+            "sourceColumn": "Stadium Name"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_DimStadium = Source{[Schema=\"dbo\",Item=\"vw_DimStadium\"]}[Data]",
+                "in",
+                "    dbo_vw_DimStadium"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Teams",
+        "columns": [
+          {
+            "name": "Team ID",
+            "dataType": "int64",
+            "sourceColumn": "Team ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Team Name",
+            "dataType": "string",
+            "sourceColumn": "Team Name"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_DimTeam = Source{[Schema=\"dbo\",Item=\"vw_DimTeam\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTeam"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "PlayerCareerPerformances",
+        "columns": [
+          {
+            "name": "PlayerID",
+            "dataType": "int64",
+            "sourceColumn": "PlayerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SeasonID",
+            "dataType": "int64",
+            "sourceColumn": "SeasonID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AgainstTeamID",
+            "dataType": "int64",
+            "sourceColumn": "AgainstTeamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NoOfTeamsPlayedFor",
+            "dataType": "int64",
+            "sourceColumn": "NoOfTeamsPlayedFor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NoOfMatchesPlayed",
+            "dataType": "int64",
+            "sourceColumn": "NoOfMatchesPlayed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NoOfSeasonsPlayed",
+            "dataType": "int64",
+            "sourceColumn": "NoOfSeasonsPlayed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NoOfManOfMatch",
+            "dataType": "int64",
+            "sourceColumn": "NoOfManOfMatch",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalRuns",
+            "dataType": "int64",
+            "sourceColumn": "TotalRuns",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalBallsFaced",
+            "dataType": "int64",
+            "sourceColumn": "TotalBallsFaced",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StrikeRate",
+            "dataType": "double",
+            "sourceColumn": "StrikeRate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BattingAverage",
+            "dataType": "double",
+            "sourceColumn": "BattingAverage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalWickets",
+            "dataType": "int64",
+            "sourceColumn": "TotalWickets",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BowlingAverage",
+            "dataType": "double",
+            "sourceColumn": "BowlingAverage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TeamID",
+            "dataType": "int64",
+            "sourceColumn": "TeamID",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_FactPlayerCareerPerformance = Source{[Schema=\"dbo\",Item=\"vw_FactPlayerCareerPerformance\"]}[Data]",
+                "in",
+                "    dbo_vw_FactPlayerCareerPerformance"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "SeasonAnalysis",
+        "columns": [
+          {
+            "name": "SeasonID",
+            "dataType": "int64",
+            "sourceColumn": "SeasonID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MatchID",
+            "dataType": "int64",
+            "sourceColumn": "MatchID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Team1ID",
+            "dataType": "int64",
+            "sourceColumn": "Team1ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Team2ID",
+            "dataType": "int64",
+            "sourceColumn": "Team2ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WinnerID",
+            "dataType": "int64",
+            "sourceColumn": "WinnerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalRuns",
+            "dataType": "int64",
+            "sourceColumn": "TotalRuns",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalBalls",
+            "dataType": "int64",
+            "sourceColumn": "TotalBalls",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sixes",
+            "dataType": "int64",
+            "sourceColumn": "Sixes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fours",
+            "dataType": "int64",
+            "sourceColumn": "Fours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Wickets",
+            "dataType": "int64",
+            "sourceColumn": "Wickets",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StadiumID",
+            "dataType": "int64",
+            "sourceColumn": "StadiumID",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_FactSeasonAnalysis = Source{[Schema=\"dbo\",Item=\"vw_FactSeasonAnalysis\"]}[Data]",
+                "in",
+                "    dbo_vw_FactSeasonAnalysis"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "TeamSeasonSummary",
+        "columns": [
+          {
+            "name": "SeasonID",
+            "dataType": "int64",
+            "sourceColumn": "SeasonID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TeamID",
+            "dataType": "int64",
+            "sourceColumn": "TeamID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MatchesPlayed",
+            "dataType": "int64",
+            "sourceColumn": "MatchesPlayed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MatchesWon",
+            "dataType": "int64",
+            "sourceColumn": "MatchesWon",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MatchesLost",
+            "dataType": "int64",
+            "sourceColumn": "MatchesLost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WinningPercentage",
+            "dataType": "double",
+            "sourceColumn": "WinningPercentage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalRuns",
+            "dataType": "int64",
+            "sourceColumn": "TotalRuns",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalWickets",
+            "dataType": "int64",
+            "sourceColumn": "TotalWickets",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalBoundaries",
+            "dataType": "int64",
+            "sourceColumn": "TotalBoundaries",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TotalPlayersParticipated",
+            "dataType": "int64",
+            "sourceColumn": "TotalPlayersParticipated",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/RC-08278;BI_IPL_Intern_Proj_DM\",",
+                "    dbo_vw_FactTeamSeasonSummary = Source{[Schema=\"dbo\",Item=\"vw_FactTeamSeasonSummary\"]}[Data]",
+                "in",
+                "    dbo_vw_FactTeamSeasonSummary"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a06c88f3-0441-4995-9b1e-a6900e074f56",
+        "fromTable": "PlayerCareerPerformances",
+        "fromColumn": "AgainstTeamID",
+        "toTable": "Teams",
+        "toColumn": "Team ID"
+      },
+      {
+        "name": "fdae1487-dbd2-4e73-ad07-28feb249e06e",
+        "fromTable": "PlayerCareerPerformances",
+        "fromColumn": "PlayerID",
+        "toTable": "Players",
+        "toColumn": "Player ID"
+      },
+      {
+        "name": "f3aea646-7e1d-41ca-9dd5-724be76b0f09",
+        "fromTable": "PlayerCareerPerformances",
+        "fromColumn": "SeasonID",
+        "toTable": "Seasons",
+        "toColumn": "Season ID"
+      },
+      {
+        "name": "22f2e577-a39d-467f-bede-51dae09b2ce5",
+        "fromTable": "SeasonAnalysis",
+        "fromColumn": "SeasonID",
+        "toTable": "Seasons",
+        "toColumn": "Season ID"
+      },
+      {
+        "name": "03c019ed-2d9c-4629-b181-48510558f340",
+        "fromTable": "SeasonAnalysis",
+        "fromColumn": "Team1ID",
+        "toTable": "Teams",
+        "toColumn": "Team ID"
+      },
+      {
+        "name": "a91fe73b-655a-4bac-a0df-efc5caa0b741",
+        "fromTable": "TeamSeasonSummary",
+        "fromColumn": "SeasonID",
+        "toTable": "Seasons",
+        "toColumn": "Season ID"
+      },
+      {
+        "name": "00e61712-4eb6-4951-b82a-a6ce26ef29c6",
+        "fromTable": "TeamSeasonSummary",
+        "fromColumn": "TeamID",
+        "toTable": "Teams",
+        "toColumn": "Team ID"
+      },
+      {
+        "name": "f5b4c68f-3e70-4dad-98d8-570e536fc602",
+        "fromTable": "SeasonAnalysis",
+        "fromColumn": "StadiumID",
+        "toTable": "Stadiums",
+        "toColumn": "Stadium ID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

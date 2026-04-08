@@ -1,0 +1,9 @@
+﻿CREATE FUNCTION dbo.ufn_CreateKeyForString (
+    @SourceName VARCHAR(MAX)
+)
+RETURNS BIGINT
+AS
+BEGIN
+    DECLARE @Hash VARBINARY(64) = HASHBYTES('SHA2_512', @SourceName);
+    RETURN CAST(SUBSTRING(@Hash, 1, 8) AS BIGINT);
+END;
